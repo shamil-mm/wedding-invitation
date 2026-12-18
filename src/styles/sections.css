@@ -1,0 +1,1108 @@
+/* =====================================================================
+   0. Cover
+   ===================================================================== */
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(214, 170, 110, 0.55), rgba(214, 170, 110, 0.55)),
+    var(--backdrop) url('../assets/images/paper.webp') center top / 640px 960px;
+}
+
+.cover__stage {
+  position: relative;
+  width: min(100%, var(--column));
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #f8ead2 url('../assets/images/paper.webp') center / 100% 100%;
+}
+
+.cover__arch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.cover__clouds {
+  position: absolute;
+  top: calc(var(--u) * 150);
+  left: 0;
+  width: 100%;
+  opacity: 0.9;
+}
+
+/*
+ * The film of the two hands. Its own background is plain cream, so it is
+ * multiplied onto the parchment and feathered top and bottom to sit seamlessly
+ * behind the arch and the couple.
+ */
+.cover__film {
+  position: absolute;
+  left: 0;
+  top: 47%;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  transform: translateY(-50%);
+  object-fit: cover;
+  opacity: 0.3;
+  /* lifts the film's cream background to near-white so multiplying it leaves the parchment untinted */
+  filter: brightness(1.07);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(transparent 3%, #000 16%, #000 80%, transparent 97%);
+  mask-image: linear-gradient(transparent 3%, #000 16%, #000 80%, transparent 97%);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.cover__film.is-playing {
+  opacity: 1;
+}
+
+.cover__trident {
+  position: absolute;
+  top: calc(var(--u) * 34);
+  left: 50%;
+  width: calc(var(--u) * 48);
+  margin-left: calc(var(--u) * -18);
+}
+
+.cover__couple {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+.cover__button {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * 24);
+  transform: translateX(-50%);
+  padding: calc(var(--u) * 13) calc(var(--u) * 24) calc(var(--u) * 13) calc(var(--u) * 28);
+  border: 0;
+  border-radius: 999px;
+  background: var(--maroon-dark);
+  color: #f6e3c3;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(var(--u) * 12.5);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 14) rgba(74, 20, 34, 0.35);
+  cursor: pointer;
+  animation: cover-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes cover-pulse {
+  0%,
+  100% {
+    box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 14) rgba(74, 20, 34, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 calc(var(--u) * 4) calc(var(--u) * 14) rgba(74, 20, 34, 0.35),
+      0 0 0 calc(var(--u) * 7) rgba(107, 34, 55, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover__button {
+    animation: none;
+  }
+}
+
+/* =====================================================================
+   1. Hero
+   ===================================================================== */
+
+.hero {
+  /* height beyond the 592-unit design; zero on short screens */
+  --spare: max(0px, var(--page) - calc(var(--u) * 592));
+  justify-content: flex-start;
+  min-height: max(var(--page), calc(var(--u) * 592));
+  padding-top: calc(var(--u) * 38 + var(--spare) * 0.3);
+}
+
+.hero__bells {
+  position: absolute;
+  top: 0;
+  right: calc(var(--u) * 14);
+  width: calc(var(--u) * 70);
+}
+
+.hero__om {
+  width: calc(var(--u) * 44);
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__kicker {
+  margin-top: calc(var(--u) * 22);
+  margin-bottom: calc(var(--u) * 4);
+  padding-left: 0.42em;
+  font-size: calc(var(--u) * 12.5);
+  letter-spacing: 0.42em;
+}
+
+.hero__name {
+  font-size: calc(var(--u) * 56);
+  line-height: 1.08;
+  text-shadow: 0 1px 0 rgba(255, 240, 220, 0.6);
+}
+
+.hero__amp {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: calc(var(--u) * 27);
+  line-height: 0.9;
+  color: var(--gold);
+}
+
+/*
+ * The clasped hands: the final frame of the cover film, so the hero picks up
+ * exactly where the animation ends. The frame has a plain cream background, so
+ * it is multiplied onto the parchment and feathered at the top.
+ */
+.hero__hands {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--u) * 250 + var(--spare) * 0.45);
+  bottom: 0;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(transparent 0%, #000 20%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(transparent 0%, #000 20%, #000 82%, transparent 100%);
+}
+
+.hero__hands img {
+  display: block;
+  /* slightly oversized and pulled left so the forearm clears the names */
+  width: 114%;
+  max-width: none;
+  margin-left: -14%;
+  /* skip the top of the frame, where the forearm would sit behind the names */
+  margin-top: -39%;
+  /* lifts the frame's cream background to white so multiplying leaves the parchment untinted */
+  filter: brightness(1.13) contrast(1.04);
+}
+
+.hero__lotus {
+  position: absolute;
+  right: calc(var(--u) * -8);
+  bottom: calc(var(--u) * -10);
+  width: calc(var(--u) * 112);
+  z-index: 2;
+}
+
+/* =====================================================================
+   2. Family invitation
+   ===================================================================== */
+
+.invitation {
+  /* the same warm gold wash as the Warm Wishes section */
+  --wash: #f8e0b4;
+  min-height: max(var(--page), calc(var(--u) * 650));
+  padding: calc(var(--u) * 42) calc(var(--u) * 16) calc(var(--u) * 150) calc(var(--u) * 80);
+}
+
+.invitation__pillar {
+  position: absolute;
+  left: calc(var(--u) * -6);
+  top: 0;
+  height: 100%;
+  width: calc(var(--u) * 92);
+}
+
+.invitation__garland {
+  position: absolute;
+  top: 0;
+  right: calc(var(--u) * 12);
+  width: calc(var(--u) * 46);
+}
+
+.invitation__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.invitation__ganesha {
+  width: calc(var(--u) * 44);
+  margin-bottom: calc(var(--u) * 16);
+}
+
+.invitation__line {
+  max-width: calc(var(--u) * 250);
+  margin-top: calc(var(--u) * 16);
+  font-style: italic;
+  font-size: calc(var(--u) * 11.2);
+  line-height: 1.55;
+  color: var(--ink-strong);
+}
+
+.invitation__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: calc(var(--u) * 18);
+  margin-bottom: calc(var(--u) * 8);
+}
+
+.invitation__person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.invitation__name {
+  font-size: calc(var(--u) * 38);
+  line-height: 1.15;
+}
+
+.invitation__parents {
+  margin-top: calc(var(--u) * 2);
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: calc(var(--u) * 11.4);
+  color: var(--ink-strong);
+}
+
+.invitation__address {
+  margin-top: calc(var(--u) * 4);
+  font-family: var(--font-text);
+  font-size: calc(var(--u) * 10.6);
+  color: var(--ink);
+}
+
+.invitation__with {
+  margin-block: calc(var(--u) * 12) calc(var(--u) * 4);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: calc(var(--u) * 17);
+  line-height: 1;
+  color: #a0703a;
+}
+
+.invitation__closing {
+  max-width: calc(var(--u) * 230);
+  margin-top: calc(var(--u) * 6);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: calc(var(--u) * 14.5);
+  line-height: 1.3;
+  color: #6a2a22;
+}
+
+/* =====================================================================
+   3. A Divine Union
+   ===================================================================== */
+
+/* plain parchment: the peach wash that used to sit here now belongs to The Couple */
+.union {
+  padding-bottom: calc(var(--u) * 34);
+}
+
+.union,
+.wish-wall {
+  justify-content: flex-start;
+}
+
+.union > .union__painting {
+  position: static;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(transparent 0%, #000 16%, #000 62%, transparent 96%);
+  mask-image: linear-gradient(transparent 0%, #000 16%, #000 62%, transparent 96%);
+}
+
+.union__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: calc(var(--u) * -150);
+  padding-inline: calc(var(--u) * 60);
+}
+
+.union__trident {
+  width: calc(var(--u) * 22);
+}
+
+.union__title {
+  margin: calc(var(--u) * 10) 0 calc(var(--u) * 28);
+  padding-left: 0.2em;
+  font-weight: 500;
+  font-size: calc(var(--u) * 17);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--maroon-ink);
+}
+
+.union__text {
+  max-width: calc(var(--u) * 238);
+  font-style: italic;
+  font-size: calc(var(--u) * 11.3);
+  line-height: 1.6;
+  color: var(--ink-strong);
+}
+
+.union .divider {
+  margin-block: calc(var(--u) * 14);
+}
+
+.union__marigold {
+  position: absolute;
+}
+
+.union__marigold--left {
+  left: calc(var(--u) * 22);
+  bottom: calc(var(--u) * 26);
+  width: calc(var(--u) * 42);
+}
+
+.union__marigold--right {
+  right: calc(var(--u) * 20);
+  bottom: calc(var(--u) * 30);
+  width: calc(var(--u) * 40);
+}
+
+.union__marigold--small {
+  right: calc(var(--u) * 12);
+  bottom: calc(var(--u) * 118);
+  width: calc(var(--u) * 14);
+}
+
+
+
+/* =====================================================================
+   4. The Couple
+   ===================================================================== */
+
+.couple {
+  /* the soft peach wash, shared with Send Your Wishes */
+  --wash: #fbe6d8;
+  min-height: max(var(--page), calc(var(--u) * 600));
+  padding: calc(var(--u) * 24) 0 calc(var(--u) * 100);
+}
+
+.couple__garland {
+  position: absolute;
+  top: 0;
+  right: calc(var(--u) * 14);
+  width: calc(var(--u) * 48);
+}
+
+/* painted for a right-hand corner, so it is mirrored to sit in the left one */
+.couple__lotus {
+  position: absolute;
+  left: calc(var(--u) * -6);
+  transform: scaleX(-1);
+  bottom: calc(var(--u) * -8);
+  width: calc(var(--u) * 136);
+}
+
+/* the same cluster, unmirrored, in the right corner; a touch smaller so the pair is not identical */
+.couple__lotus--right {
+  left: auto;
+  right: calc(var(--u) * -6);
+  width: calc(var(--u) * 122);
+  transform: none;
+}
+
+.couple__lineart {
+  width: calc(var(--u) * 124);
+}
+
+.couple__title {
+  font-size: calc(var(--u) * 44);
+  line-height: 1;
+}
+
+.couple__photos {
+  width: calc(var(--u) * 300);
+  height: calc(var(--u) * 226);
+  margin-top: calc(var(--u) * 20);
+}
+
+.photo-frame {
+  position: absolute;
+  width: calc(var(--u) * 136);
+  margin: 0;
+  padding: calc(var(--u) * 5);
+  border: 1px solid var(--gold-light);
+  border-radius: calc(var(--u) * 46) calc(var(--u) * 46) calc(var(--u) * 5) calc(var(--u) * 5) / calc(var(--u) * 32)
+    calc(var(--u) * 32) calc(var(--u) * 5) calc(var(--u) * 5);
+  background: #fbf3e2;
+  box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 9) rgba(90, 60, 20, 0.28);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 3.85;
+  object-fit: cover;
+  border-radius: calc(var(--u) * 42) calc(var(--u) * 42) calc(var(--u) * 3) calc(var(--u) * 3) / calc(var(--u) * 28)
+    calc(var(--u) * 28) calc(var(--u) * 3) calc(var(--u) * 3);
+}
+
+.photo-frame--left {
+  left: calc(var(--u) * 12);
+  top: calc(var(--u) * 4);
+  transform: rotate(-4deg);
+}
+
+.photo-frame--right {
+  right: calc(var(--u) * 8);
+  top: calc(var(--u) * 20);
+  transform: rotate(5deg);
+}
+
+
+.couple__spray {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * -22);
+  width: calc(var(--u) * 170);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.couple__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: calc(var(--u) * 34) 0 calc(var(--u) * 14);
+}
+
+.couple__names .script {
+  font-size: calc(var(--u) * 29);
+  line-height: 1.05;
+  color: var(--maroon-soft);
+}
+
+.couple__amp {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  font-family: var(--font-display);
+  font-size: calc(var(--u) * 24);
+  line-height: 1;
+  color: var(--gold);
+}
+
+.couple__amp::before,
+.couple__amp::after {
+  content: '';
+  width: calc(var(--u) * 36);
+  border-top: 1px solid var(--gold);
+}
+
+/* =====================================================================
+   5. Save the Date
+   ===================================================================== */
+
+.date {
+  /* the same warm gold wash as the Warm Wishes section */
+  --wash: #f8e0b4;
+  padding: calc(var(--u) * 40) 0 calc(var(--u) * 168);
+}
+
+.date__bells {
+  position: absolute;
+  top: 0;
+  right: calc(var(--u) * 12);
+  width: calc(var(--u) * 78);
+}
+
+.date__kalash {
+  position: absolute;
+  left: calc(var(--u) * -4);
+  bottom: calc(var(--u) * 4);
+  width: calc(var(--u) * 204);
+}
+
+.date__trident {
+  width: calc(var(--u) * 62);
+}
+
+.date__title {
+  margin: calc(var(--u) * 14) 0 calc(var(--u) * 8);
+  padding-left: 0.45em;
+  font-size: calc(var(--u) * 16.5);
+  letter-spacing: 0.45em;
+}
+
+.date__day {
+  margin-top: calc(var(--u) * 6);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(var(--u) * 56);
+  line-height: 0.9;
+  color: var(--maroon);
+  font-variant-numeric: lining-nums;
+}
+
+.date__month {
+  margin: calc(var(--u) * 6) 0 calc(var(--u) * 8);
+  padding-left: 0.34em;
+  font-size: calc(var(--u) * 14);
+  letter-spacing: 0.34em;
+}
+
+.date__time {
+  margin-bottom: calc(var(--u) * 8);
+  font-weight: 500;
+  font-size: calc(var(--u) * 10.5);
+  color: var(--ink-strong);
+}
+
+.date__time span {
+  margin-inline: 0.3em;
+  color: var(--gold);
+}
+
+.date__malayalam {
+  font-variant-numeric: lining-nums;
+  margin-bottom: calc(var(--u) * 6);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: calc(var(--u) * 13);
+  color: var(--ink-muted);
+}
+
+
+.date__label {
+  margin: calc(var(--u) * 2) 0 calc(var(--u) * 8);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: calc(var(--u) * 15.5);
+  color: var(--maroon-soft);
+}
+
+.countdown {
+  display: flex;
+  gap: calc(var(--u) * 12);
+}
+
+.countdown__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 3);
+  width: calc(var(--u) * 62);
+  height: calc(var(--u) * 60);
+  border: 1px solid var(--gold-light);
+  border-radius: calc(var(--u) * 8);
+  background: rgba(255, 248, 232, 0.45);
+}
+
+.countdown__value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(var(--u) * 26);
+  line-height: 0.9;
+  color: var(--maroon);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.countdown__unit {
+  font-size: calc(var(--u) * 10.5);
+}
+
+.date__actions {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 10);
+  width: calc(var(--u) * 206);
+  margin-top: calc(var(--u) * 40);
+}
+
+/* =====================================================================
+   6. Wedding Celebrations
+   ===================================================================== */
+
+.events {
+  padding: calc(var(--u) * 26) 0 calc(var(--u) * 40);
+}
+
+
+.events__ganesha {
+  width: calc(var(--u) * 30);
+}
+
+.events__title {
+  margin-top: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 36);
+  line-height: 1.1;
+}
+
+.events__list {
+  width: 100%;
+  margin: calc(var(--u) * 20) 0 0;
+  padding: 0 calc(var(--u) * 26) 0 calc(var(--u) * 46);
+  list-style: none;
+  text-align: left;
+}
+
+.event {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--u) * 56) 1fr;
+  column-gap: calc(var(--u) * 22);
+}
+
+/* dotted connector between the circular icons */
+.event:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--u) * 28);
+  top: calc(var(--u) * 72);
+  bottom: calc(var(--u) * -12);
+  border-left: 1px dotted var(--gold);
+}
+
+.event__icon {
+  width: calc(var(--u) * 56);
+  height: calc(var(--u) * 56);
+  margin-top: calc(var(--u) * 14);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--gold-light);
+  outline-offset: calc(var(--u) * 2.5);
+  background: var(--parchment-light);
+}
+
+.event__details {
+  padding: calc(var(--u) * 8) 0 calc(var(--u) * 13);
+  border-bottom: 1px solid rgba(184, 137, 58, 0.32);
+}
+
+.event:last-child .event__details {
+  border-bottom: 0;
+}
+
+.event__name {
+  font-size: calc(var(--u) * 27);
+  line-height: 1.15;
+}
+
+.event__row {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--u) * 10);
+  margin-top: calc(var(--u) * 4);
+  color: var(--ink-strong);
+}
+
+.event__row svg {
+  flex: none;
+  width: calc(var(--u) * 13);
+  height: calc(var(--u) * 13);
+  color: var(--gold);
+}
+
+.event__when {
+  font-size: calc(var(--u) * 10);
+  line-height: 1.3;
+}
+
+.event__where {
+  font-size: calc(var(--u) * 8.2);
+  line-height: 1.3;
+}
+
+.event__where span {
+  padding-top: calc(var(--u) * 1.5);
+}
+
+.event__directions {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 3);
+  margin: calc(var(--u) * 6) 0 0 calc(var(--u) * 20);
+  padding: calc(var(--u) * 2.5) calc(var(--u) * 7);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(255, 250, 238, 0.6);
+  font-weight: 600;
+  font-size: calc(var(--u) * 6.6);
+  line-height: 1;
+  color: var(--maroon-ink);
+  text-decoration: none;
+}
+
+/* the pill is tiny in the reference; this widens the tap target without changing its look */
+.event__directions::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--u) * -12) calc(var(--u) * -16);
+}
+
+.event__directions svg {
+  width: calc(var(--u) * 6.5);
+  height: calc(var(--u) * 6.5);
+}
+
+.events__lamp {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: calc(var(--u) * 4);
+  margin-top: calc(var(--u) * 14);
+}
+
+.events__lamp-art {
+  width: calc(var(--u) * 84);
+}
+
+.events__flourish {
+  width: calc(var(--u) * 66);
+  margin-bottom: calc(var(--u) * 56);
+}
+
+.events__flourish--flip {
+  transform: scaleX(-1);
+}
+
+/* =====================================================================
+   7. Send Your Wishes
+   ===================================================================== */
+
+.wish-form {
+  /* the soft peach wash, shared with The Couple */
+  --wash: #fbe6d8;
+  min-height: max(var(--page), calc(var(--u) * 572));
+  padding: calc(var(--u) * 72) 0 calc(var(--u) * 132);
+}
+
+
+.wish-form__jasmine {
+  position: absolute;
+  top: calc(var(--u) * -4);
+  right: calc(var(--u) * -4);
+  width: calc(var(--u) * 128);
+}
+
+/* the same branch mirrored into the left corner, a touch smaller so the pair is not identical */
+.wish-form__jasmine--left {
+  right: auto;
+  left: calc(var(--u) * -4);
+  width: calc(var(--u) * 116);
+  transform: scaleX(-1);
+}
+
+.wish-form__pond {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--u) * 256);
+}
+
+.wish-form__envelope {
+  width: calc(var(--u) * 104);
+}
+
+.wish-form__title {
+  margin: calc(var(--u) * 8) 0 calc(var(--u) * 4);
+  font-size: calc(var(--u) * 40);
+  line-height: 1.1;
+}
+
+.wish-form__intro {
+  max-width: calc(var(--u) * 210);
+  margin: calc(var(--u) * 6) 0 calc(var(--u) * 20);
+}
+
+.wish-form__submit {
+  height: calc(var(--u) * 34);
+  margin-top: calc(var(--u) * 14);
+  padding-inline: calc(var(--u) * 30);
+  font-size: calc(var(--u) * 13);
+}
+
+/* =====================================================================
+   8. Warm Wishes
+   ===================================================================== */
+
+.wish-wall {
+  padding-top: calc(var(--u) * 50);
+  --wash: #f8e0b4;
+}
+
+.wish-wall__vine {
+  position: absolute;
+}
+
+.wish-wall__vine--left {
+  left: 0;
+  top: calc(var(--u) * 34);
+  width: calc(var(--u) * 70);
+  transform: scaleX(-1);
+}
+
+.wish-wall__vine--right {
+  right: 0;
+  top: 0;
+  width: calc(var(--u) * 104);
+}
+
+.wish-wall__trident {
+  width: calc(var(--u) * 34);
+}
+
+.wish-wall__title {
+  margin: calc(var(--u) * 6) 0 calc(var(--u) * 2);
+  font-size: calc(var(--u) * 40);
+  line-height: 1.1;
+}
+
+.wish-wall__intro {
+  margin: calc(var(--u) * 6) 0 calc(var(--u) * 16);
+  font-size: calc(var(--u) * 14.5);
+}
+
+.wish-wall__list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 16);
+  width: calc(var(--u) * 302);
+  margin: 0 0 calc(var(--u) * 10);
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.wish-wall__empty {
+  max-width: calc(var(--u) * 240);
+  margin: calc(var(--u) * 18) 0 calc(var(--u) * 22);
+  padding: calc(var(--u) * 18) calc(var(--u) * 20);
+  border: 1px dashed var(--gold);
+  border-radius: calc(var(--u) * 8);
+  font-size: calc(var(--u) * 14.5);
+}
+
+
+.wish {
+  position: relative;
+  padding: calc(var(--u) * 11) calc(var(--u) * 14) calc(var(--u) * 13) calc(var(--u) * 20);
+  border: 1px solid var(--gold);
+  border-radius: calc(var(--u) * 8);
+  background: rgba(255, 246, 224, 0.3);
+}
+
+.wish__corner {
+  position: absolute;
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 12);
+  color: var(--gold-dark);
+}
+
+.wish__corner--tl {
+  left: calc(var(--u) * -2);
+  top: calc(var(--u) * -2);
+}
+.wish__corner--tr {
+  right: calc(var(--u) * -2);
+  top: calc(var(--u) * -2);
+  transform: scaleX(-1);
+}
+.wish__corner--bl {
+  left: calc(var(--u) * -2);
+  bottom: calc(var(--u) * -2);
+  transform: scaleY(-1);
+}
+.wish__corner--br {
+  right: calc(var(--u) * -2);
+  bottom: calc(var(--u) * -2);
+  transform: scale(-1);
+}
+
+.wish__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--u) * 10);
+}
+
+.wish__name {
+  font-weight: 600;
+  font-size: calc(var(--u) * 13);
+  color: var(--ink-strong);
+}
+
+.wish__date {
+  flex: none;
+  font-style: italic;
+  font-size: calc(var(--u) * 7.5);
+}
+
+.wish__message {
+  margin-top: calc(var(--u) * 6);
+  font-style: italic;
+  font-size: calc(var(--u) * 10);
+  line-height: 1.45;
+  color: var(--ink-strong);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Photo album QR code ---------- */
+
+.album {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: calc(var(--u) * 18) 0 calc(var(--u) * 8);
+}
+
+.album__title {
+  font-size: calc(var(--u) * 32);
+  line-height: 1.1;
+}
+
+.album__description {
+  max-width: calc(var(--u) * 250);
+  margin: calc(var(--u) * 8) 0 calc(var(--u) * 16);
+  font-size: calc(var(--u) * 14);
+  line-height: 1.3;
+}
+
+/* a plain white tile with a quiet margin, like the code printed on the invitation card */
+.album__code {
+  padding: calc(var(--u) * 10);
+  border: 1px solid var(--gold-light);
+  border-radius: calc(var(--u) * 6);
+  background: #fff;
+  box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 10) rgba(107, 63, 29, 0.16);
+}
+
+.album__code svg {
+  display: block;
+  width: calc(var(--u) * 124);
+  height: calc(var(--u) * 124);
+}
+
+.album__button {
+  margin-top: calc(var(--u) * 14);
+  font-size: calc(var(--u) * 11.5);
+}
+
+.wish-wall > .wish-wall__mountains {
+  width: 100%;
+  margin-top: auto;
+  padding-top: calc(var(--u) * 26);
+}
+
+/* =====================================================================
+   9. Thank You
+   ===================================================================== */
+
+.thanks {
+  min-height: max(var(--page), calc(var(--u) * 690));
+  padding: calc(var(--u) * 90) 0 calc(var(--u) * 150);
+}
+
+.thanks__corner {
+  position: absolute;
+  left: calc(var(--u) * -4);
+  bottom: calc(var(--u) * -4);
+  width: calc(var(--u) * 232);
+}
+
+.thanks__title {
+  font-size: calc(var(--u) * 66);
+  line-height: 1;
+}
+
+.thanks .divider--lotus {
+  margin-top: 0;
+}
+
+.thanks__message {
+  max-width: calc(var(--u) * 212);
+  margin-block: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 14.5);
+  line-height: 1.48;
+}
+
+.thanks__label {
+  margin: calc(var(--u) * 22) 0 calc(var(--u) * 10);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: calc(var(--u) * 14.5);
+  color: var(--gold-dark);
+}
+
+.thanks__hosts {
+  font-size: calc(var(--u) * 14);
+  color: var(--ink-strong);
+}
+
+.thanks__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  margin-top: calc(var(--u) * 18);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: calc(var(--u) * 13);
+  color: var(--ink-muted);
+}
+
+.thanks__contact span {
+  display: flex;
+  gap: calc(var(--u) * 14);
+}
+
+.thanks__contact a {
+  font-family: var(--font-text);
+  font-style: normal;
+  font-weight: 500;
+  font-size: calc(var(--u) * 12.5);
+  color: var(--maroon-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold-light);
+}
+
+
+.thanks__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--u) * 14) calc(var(--u) * 10);
+  width: calc(var(--u) * 230);
+  margin-top: calc(var(--u) * 28);
+}
+
+.thanks__actions .pill {
+  height: calc(var(--u) * 38);
+  padding-inline: calc(var(--u) * 15);
+  font-weight: 600;
+  font-size: calc(var(--u) * 11.5);
+  background: rgba(253, 246, 231, 0.88);
+}
+
+.thanks__actions .pill svg {
+  width: calc(var(--u) * 14);
+  height: calc(var(--u) * 14);
+}
+
+.thanks .form__status {
+  margin-top: calc(var(--u) * 10);
+}

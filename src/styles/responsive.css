@@ -1,0 +1,228 @@
+/*
+ * How the invitation adapts to the screen. Loaded last, so it overrides the
+ * phone-first rules in the other stylesheets.
+ *
+ *   Phones and upright tablets — one column filling the screen width.
+ *   Laptops, desktops and tablets on their side — full-width sections, each
+ *   one screen tall, with the first page and "A Divine Union" laid out in two
+ *   halves.
+ */
+
+/* =====================================================================
+   Phones and upright tablets: fill the width
+   ===================================================================== */
+
+:root {
+  /*
+   * The column is the full screen width. The second term only matters on a
+   * phone turned on its side: there the column is held to a readable strip
+   * instead of blowing the type up to fill a very wide, very short screen.
+   */
+  --column: min(100vw, max(430px, calc(var(--page) * 0.75)));
+}
+
+/* =====================================================================
+   Upright tablets: full width, but sized so one section fits one screen
+   ===================================================================== */
+
+@media (min-width: 600px) and (orientation: portrait) {
+  :root {
+    /*
+     * Scaling purely by width would make everything on a tablet about twice
+     * phone size and each section taller than the screen. The unit is instead
+     * capped by the screen's height (740 units make a page, enough for the
+     * tallest section), so the text block stays centred at a comfortable size
+     * while backgrounds and corner art still reach the full width.
+     */
+    --u: min(calc(100cqw / 390), calc(var(--page) / 740));
+  }
+
+  .events__list {
+    width: calc(var(--u) * 390);
+  }
+}
+
+/* =====================================================================
+   Wide screens: laptops, desktops, tablets on their side
+   ===================================================================== */
+
+@media (min-width: 900px) and (orientation: landscape) {
+  :root {
+    /*
+     * On a wide screen the design unit follows the screen's HEIGHT, so that
+     * one section fits one screen whatever the width. 700 units make a page.
+     */
+    --u: clamp(0.9px, calc(var(--page) / 700), 1.9px);
+  }
+
+  .invite {
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .sound-toggle {
+    top: 18px;
+    left: 18px;
+  }
+
+  /* ---------- Cover: a centred gateway on the open parchment ---------- */
+
+  .cover {
+    background: #f8ead2 url('../assets/images/paper.webp') center / 100% 100%;
+  }
+
+  /* the centred column that carries the hands, the trident, the couple and the button */
+  .cover__stage {
+    width: calc(var(--u) * 430);
+    overflow: visible;
+    background: none;
+  }
+
+  /*
+   * The arch leaves that column and spans the whole screen, so its carved
+   * corners and bells frame the full width of the laptop display. It is capped
+   * relative to the screen's height so that on very wide monitors the pillars
+   * do not grow down over the couple.
+   */
+  .cover__arch {
+    left: 50%;
+    width: min(100vw, calc(var(--page) * 2));
+    transform: translateX(-50%);
+  }
+
+  .cover__trident {
+    top: calc(var(--u) * 26);
+    width: calc(var(--u) * 58);
+    margin-left: calc(var(--u) * -22);
+  }
+
+  /* drifting clouds spread out to either side of the centre column */
+  .cover__clouds {
+    left: 50%;
+    width: min(92vw, calc(var(--page) * 1.5));
+    height: 70%;
+    object-fit: fill;
+    transform: translateX(-50%);
+  }
+
+  /* the seated couple is a little larger and still centred on the screen */
+  .cover__couple {
+    left: -22%;
+    width: 144%;
+  }
+
+  /* the film also feathers out sideways, since there is no screen edge to crop it */
+  .cover__film {
+    /* a little brighter than on phones, so the film's own background vanishes into the wider parchment */
+    filter: brightness(1.12) contrast(1.03);
+    -webkit-mask-image:
+      linear-gradient(transparent 3%, #000 16%, #000 80%, transparent 97%),
+      linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(transparent 3%, #000 16%, #000 80%, transparent 97%),
+      linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* ---------- First page: names on the left, clasped hands on the right ---------- */
+
+  /*
+   * The names and the hands form one group centred on the screen: the names
+   * just left of the middle, the hands just right of it. Both are placed from
+   * the centre line, so they stay together however wide the screen is.
+   */
+  .hero {
+    --spare: 0px;
+    --hero-offset: calc(var(--u) * 215);
+    justify-content: center;
+    padding-top: 0;
+  }
+
+  /* each centred item is nudged left of the centre line by the same amount */
+  .hero > .hero__om,
+  .hero > .hero__title,
+  .hero > .divider {
+    margin-right: calc(var(--hero-offset) * 2);
+  }
+
+  .hero__om {
+    width: calc(var(--u) * 54);
+  }
+
+  .hero__kicker {
+    font-size: calc(var(--u) * 14.5);
+  }
+
+  .hero__name {
+    font-size: calc(var(--u) * 70);
+  }
+
+  .hero__amp {
+    font-size: calc(var(--u) * 32);
+  }
+
+  .hero__hands {
+    top: 0;
+    bottom: 0;
+    left: calc(50% - var(--u) * 10);
+    right: auto;
+    width: calc(var(--u) * 460);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* the picture itself is vignetted, so no edge of the frame shows on the open page */
+  .hero__hands img {
+    width: auto;
+    height: 104%;
+    margin: 1vh auto 0;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 56%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 56%, transparent 100%);
+  }
+
+  /* ---------- A Divine Union: painting on the left, words on the right ---------- */
+
+  .union {
+    justify-content: center;
+    padding-left: 50%;
+    padding-bottom: 0;
+  }
+
+  .union > .union__painting {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    -webkit-mask-image:
+      linear-gradient(to right, #000 68%, transparent 100%),
+      linear-gradient(transparent 0%, #000 10%, #000 66%, transparent 98%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, #000 68%, transparent 100%),
+      linear-gradient(transparent 0%, #000 10%, #000 66%, transparent 98%);
+    mask-composite: intersect;
+  }
+
+  .union__body {
+    margin-top: 0;
+  }
+
+  /* this one would land on top of the painting */
+  .union__marigold--left {
+    display: none;
+  }
+
+  /* ---------- Sections with a centred block: keep that block phone-width ---------- */
+
+  .events__list {
+    width: calc(var(--u) * 390);
+  }
+
+  .invitation {
+    padding-inline: calc(var(--u) * 110);
+  }
+}

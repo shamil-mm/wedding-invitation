@@ -1,0 +1,51 @@
+:root {
+  /*
+   * The design unit. The reference was measured on a 390px-wide phone, so
+   * calc(var(--u) * 54) means "54px on a 390px screen", scaling with the
+   * invitation column (a size container) on smaller and larger screens.
+   */
+  --u: calc(100cqw / 390);
+
+  /*
+   * One "page": the height of the phone screen. svh is the height with the
+   * browser's address bar showing, so a section never hides behind it and the
+   * layout does not jump when the bar slides away. vh is the fallback.
+   */
+  --page: 100vh;
+
+  /* Widest the invitation column grows on tablets and desktops. */
+  --column: 480px;
+
+  /* Parchment */
+  --parchment-light: #fbf0dc;
+  --parchment: #f6e3c3;
+  --parchment-edge: #e9c48d;
+  --parchment-deep: #d9a766;
+  --backdrop: #e7cda0;
+
+  /* Ink */
+  --maroon: #7c1c2b;
+  --maroon-dark: #6b2237;
+  --maroon-ink: #6e1a25;
+  --maroon-soft: #a3525a;
+  --ink: #5b3b24;
+  --ink-strong: #4a2d1a;
+  --ink-muted: #8a6a4a;
+
+  /* Gold */
+  --gold: #b8893a;
+  --gold-light: #d8b77e;
+  --gold-dark: #98691f;
+
+  /* Type */
+  --font-script-bold: 'Great Vibes', 'Pinyon Script', cursive;
+  --font-script: 'Pinyon Script', 'Great Vibes', cursive;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-text: 'Noto Serif', Georgia, serif;
+}
+
+@supports (height: 100svh) {
+  :root {
+    --page: 100svh;
+  }
+}
