@@ -34,7 +34,7 @@
      * tallest section), so the text block stays centred at a comfortable size
      * while backgrounds and corner art still reach the full width.
      */
-    --u: min(calc(100cqw / 390), calc(var(--page) / 740));
+    --u: min(calc(var(--cw) / 390), calc(var(--page) / 740));
   }
 
   .events__list {

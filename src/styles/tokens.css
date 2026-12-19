@@ -4,7 +4,16 @@
    * calc(var(--u) * 54) means "54px on a 390px screen", scaling with the
    * invitation column (a size container) on smaller and larger screens.
    */
-  --u: calc(100cqw / 390);
+  --u: calc(var(--cw) / 390);
+
+  /*
+   * The width of the invitation column. Browsers without container query
+   * units (Safari before 16, so every iPhone up to the 7 Plus) get the same
+   * width worked out from the screen instead; without this fallback every
+   * size built on --u is thrown away there and the layout falls apart.
+   * Modern browsers take the real container width in the @supports rule below.
+   */
+  --cw: min(100vw, var(--column));
 
   /*
    * One "page": the height of the phone screen. svh is the height with the
@@ -42,6 +51,12 @@
   --font-script: 'Pinyon Script', 'Great Vibes', cursive;
   --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
   --font-text: 'Noto Serif', Georgia, serif;
+}
+
+@supports (width: 1cqw) {
+  :root {
+    --cw: 100cqw;
+  }
 }
 
 @supports (height: 100svh) {
