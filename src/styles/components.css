@@ -334,6 +334,29 @@
   pointer-events: none;
 }
 
+/*
+ * The lean: the upright painting is split along the bride's outline. One copy
+ * shows everything but her; the other shows only her and tilts from where she
+ * sits. The cut-out in the first is a touch smaller than the second, so the two
+ * overlap and no hairline shows while she is still upright.
+ */
+.couple-scene__setting {
+  clip-path: polygon(
+    evenodd,
+    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    35.6% 30%, 46% 30%, 47% 50.5%, 49.1% 54.5%, 49.5% 80%, 50.4% 94%, 50% 98.4%,
+    20.8% 98.4%, 21.2% 93.6%, 25.4% 90.3%, 29.6% 80.5%, 30.5% 55.5%, 35.6% 50%
+  );
+}
+
+.couple-scene__bride {
+  clip-path: polygon(
+    35% 29%, 46.5% 29%, 47.5% 50%, 49.6% 54%, 50% 80%, 51% 94%, 50.5% 99%,
+    20% 99%, 20.5% 93%, 25% 89.5%, 29% 80%, 30% 55%, 35% 49%
+  );
+  transform-origin: 41% 96%;
+}
+
 /* ---------- Swaying bells ---------- */
 
 .bells__part {

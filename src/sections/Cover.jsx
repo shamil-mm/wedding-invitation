@@ -6,8 +6,8 @@ import { art, video } from '../assets/images/index.js';
 import { couple } from '../data/weddingData.js';
 
 /* How long after the hands have clasped the bride leans in, and then the invitation opens. */
-const LEAN_BEFORE_END = 2; // seconds before the film ends
-const HOLD_AFTER_END = 2000; // ms the final frame is held (the slow lean finishes, then a short rest)
+const LEAN_BEFORE_END = 2.2; // seconds before the film ends
+const HOLD_AFTER_END = 2200; // ms the final frame is held (the lean finishes, then a short rest)
 const FALLBACK_OPEN = 9000; // ms — opens the invitation even if the film cannot play
 const CLEAR_STAGE = 900; // ms the arch, clouds and couple take to drift away before the cover dissolves
 
