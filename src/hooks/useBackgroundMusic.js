@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
  *
  * Browsers only allow sound after the visitor has tapped or clicked, so the
  * music begins with `start` (called from the cover's "Tap to open") or, when
- * the cover is skipped, with the first tap anywhere on the page.
+ * the cover is skipped, with the first tap anywhere on the page. Tapping
+ * elsewhere on the cover does not start it.
  * `isOn` is what the sound button shows; `toggle` mutes and un-mutes.
  */
 export default function useBackgroundMusic({ src, volume = 0.6 }) {
@@ -29,9 +30,11 @@ export default function useBackgroundMusic({ src, volume = 0.6 }) {
     audioRef.current = audio;
 
     // Cover skipped (?open): start on the first tap. A tap on the sound
-    // button itself is left to `toggle`.
+    // button itself is left to `toggle`. Taps on the cover are ignored: there
+    // the music waits for "Tap to open", which calls `start`.
     const onFirstTap = (event) => {
       if (event.target.closest?.('.sound-toggle')) return;
+      if (event.target.closest?.('.cover')) return;
       window.removeEventListener('pointerdown', onFirstTap);
       if (isOnRef.current && audio.paused) play();
     };

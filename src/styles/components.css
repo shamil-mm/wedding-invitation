@@ -518,6 +518,20 @@
   }
 }
 
+/*
+ * The same pendulum for other hanging artwork (garlands, the jasmine).
+ * --sway-post carries any transform the piece already has, such as mirroring.
+ */
+@keyframes hang-sway {
+  0%,
+  100% {
+    transform: rotate(calc(var(--swing) * -1)) var(--sway-post, translateX(0));
+  }
+  50% {
+    transform: rotate(calc(var(--swing) * 0.85)) var(--sway-post, translateX(0));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bells__part {
     animation: none;

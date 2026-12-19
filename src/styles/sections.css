@@ -167,6 +167,61 @@
   width: calc(var(--u) * 70);
 }
 
+/*
+ * The bells on the first page and on "Save the Date" swing far enough, and
+ * quickly enough, for the motion to be noticed; still a gentle sway.
+ */
+.hero__bells .bells__part--high,
+.date__bells .bells__part--high {
+  --swing: 2.6deg;
+  animation-duration: 4.2s;
+}
+
+.hero__bells .bells__part--low,
+.date__bells .bells__part--low {
+  --swing: 2deg;
+  animation-duration: 5s;
+  animation-delay: -1.7s;
+}
+
+/*
+ * Hanging flowers sway the same way, each from the point it hangs from. The
+ * marigold garlands are long, so a smaller angle gives the same reach at the
+ * tip. The keyframes (hang-sway) are in components.css.
+ */
+.invitation__garland,
+.couple__garland,
+.wish-form__jasmine {
+  animation: hang-sway 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.invitation__garland,
+.couple__garland {
+  transform-origin: 50% 0;
+  --swing: 1.3deg;
+}
+
+.couple__garland {
+  animation-duration: 5.8s;
+  animation-delay: -2.1s;
+}
+
+/* the jasmine hangs from the branch in the top right corner */
+.wish-form__jasmine {
+  transform-origin: 100% 0;
+  --swing: 1.6deg;
+  animation-duration: 4.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation__garland,
+  .couple__garland,
+  .wish-form__jasmine {
+    animation: none;
+  }
+}
+
 .hero__om {
   width: calc(var(--u) * 44);
 }
@@ -868,7 +923,16 @@
   right: auto;
   left: calc(var(--u) * -4);
   width: calc(var(--u) * 116);
-  transform: scaleX(-1);
+  /*
+   * Mirrored in place about its left edge (flip, then slide back), so that it
+   * can sway from the top left corner; --sway-post keeps the mirroring inside
+   * the sway animation. Slower and out of step with the right-hand branch.
+   */
+  transform-origin: 0 0;
+  transform: translateX(100%) scaleX(-1);
+  --sway-post: translateX(100%) scaleX(-1);
+  animation-duration: 5.6s;
+  animation-delay: -1.9s;
 }
 
 .wish-form__pond {
