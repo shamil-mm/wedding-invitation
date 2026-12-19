@@ -316,6 +316,127 @@
   transform: scale(0.94);
 }
 
+/* ---------- Scroll cue ---------- */
+
+/*
+ * Pinned to the foot of the screen on the first page. The button itself only
+ * handles stepping aside (the is-hidden fade); the inner wrapper handles the
+ * late entrance, so the two never fight over opacity.
+ */
+.scroll-cue {
+  position: fixed;
+  z-index: 15;
+  left: 50%;
+  bottom: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 14px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform: translateX(-50%);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    visibility 0s linear 0s;
+}
+
+.scroll-cue.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(10px);
+  transition-delay: 0s, 0s, 0.45s;
+}
+
+/* waits for the first page to finish unfolding before it appears */
+.scroll-cue__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: scroll-cue-in 0.9s ease 2.4s both;
+}
+
+.scroll-cue__label {
+  margin-bottom: 7px;
+  padding-left: 0.38em;
+  font-size: 11px;
+  letter-spacing: 0.38em;
+  line-height: 1;
+  text-shadow:
+    0 0 6px var(--parchment-light),
+    0 0 12px var(--parchment-light);
+}
+
+.scroll-cue__ring {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-light);
+  background: rgba(251, 240, 220, 0.9);
+  color: var(--maroon-ink);
+  box-shadow: 0 2px 8px rgba(107, 63, 29, 0.16);
+  transition: transform 0.2s ease;
+}
+
+.scroll-cue:active .scroll-cue__ring {
+  transform: scale(0.94);
+}
+
+.scroll-cue__ring svg {
+  width: 18px;
+  height: 18px;
+  animation: scroll-cue-bob 1.8s ease-in-out infinite;
+}
+
+/* on short screens the cue sits over the painted hands, so only the arrow is kept */
+@media (max-height: 640px) {
+  .scroll-cue__label {
+    display: none;
+  }
+}
+
+@keyframes scroll-cue-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* the arrow drifts down and fades, then starts again from the top */
+@keyframes scroll-cue-bob {
+  0% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  35% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue__inner {
+    animation-duration: 0.01s;
+  }
+
+  .scroll-cue__ring svg {
+    animation: none;
+  }
+}
+
 /* ---------- Seated couple ---------- */
 
 .couple-scene {

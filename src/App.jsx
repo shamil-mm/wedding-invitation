@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 
 import SoundToggle from './components/SoundToggle.jsx';
+import ScrollCue from './components/ScrollCue.jsx';
 import Cover from './sections/Cover.jsx';
 import Hero from './sections/Hero.jsx';
 import Invitation from './sections/Invitation.jsx';
@@ -57,6 +58,7 @@ export default function App() {
       </AnimatePresence>
 
       {isOpen && <SoundToggle isOn={sound.isOn} onToggle={sound.toggle} />}
+      {isOpen && <ScrollCue targetId="invitation" />}
 
       <main className="invite" inert={!isOpen}>
         <div className="invite__flow">
