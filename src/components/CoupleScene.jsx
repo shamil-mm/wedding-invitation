@@ -1,7 +1,14 @@
 import { motion } from 'framer-motion';
 import { art } from '../assets/images/index.js';
 
-const FADE = { duration: 1.3, ease: [0.4, 0, 0.2, 1] };
+/*
+ * The lean is a slow cross-fade between the two paintings. The leaning one
+ * comes in early and the upright one lets go late, so the pair never thins
+ * out together and the parchment does not show through halfway.
+ */
+const LEAN_SECONDS = 3.2;
+const LEAN_IN = { duration: LEAN_SECONDS, ease: [0.25, 0.6, 0.35, 1] };
+const LEAN_OUT = { duration: LEAN_SECONDS, ease: [0.65, 0, 0.75, 0.4] };
 
 /**
  * The seated couple seen from behind.
@@ -18,7 +25,7 @@ export default function CoupleScene({ canLean = false, leaning = false, classNam
         className="couple-scene__layer"
         initial={false}
         animate={{ opacity: leaning ? 0 : 1 }}
-        transition={FADE}
+        transition={LEAN_OUT}
       />
       {canLean && (
         <motion.img
@@ -28,7 +35,7 @@ export default function CoupleScene({ canLean = false, leaning = false, classNam
           className="couple-scene__layer"
           initial={false}
           animate={{ opacity: leaning ? 1 : 0 }}
-          transition={FADE}
+          transition={LEAN_IN}
         />
       )}
     </div>

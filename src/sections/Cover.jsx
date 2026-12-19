@@ -6,9 +6,10 @@ import { art, video } from '../assets/images/index.js';
 import { couple } from '../data/weddingData.js';
 
 /* How long after the hands have clasped the bride leans in, and then the invitation opens. */
-const LEAN_BEFORE_END = 1.6; // seconds before the film ends
-const HOLD_AFTER_END = 1500; // ms the final frame is held
+const LEAN_BEFORE_END = 2; // seconds before the film ends
+const HOLD_AFTER_END = 2000; // ms the final frame is held (the slow lean finishes, then a short rest)
 const FALLBACK_OPEN = 9000; // ms — opens the invitation even if the film cannot play
+const CLEAR_STAGE = 900; // ms the arch, clouds and couple take to drift away before the cover dissolves
 
 /**
  * Full-screen cover. Tapping the button plays the film of the two hands
@@ -20,6 +21,24 @@ export default function Cover({ autoPlay = false, onStart, onOpened }) {
   const videoRef = useRef(null);
   const [started, setStarted] = useState(false);
   const [leaning, setLeaning] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const timers = useRef([]);
+  const closed = useRef(false);
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  // The way out: the scenery drifts away around the clasped hands, then the
+  // cover dissolves into the first page (the fade itself is the exit below).
+  const close = useCallback(() => {
+    if (closed.current) return;
+    closed.current = true;
+    if (reduceMotion) {
+      onOpened();
+      return;
+    }
+    setClosing(true);
+    timers.current.push(setTimeout(onOpened, CLEAR_STAGE));
+  }, [reduceMotion, onOpened]);
 
   const begin = useCallback(() => {
     setStarted(true);
@@ -38,9 +57,9 @@ export default function Cover({ autoPlay = false, onStart, onOpened }) {
 
   useEffect(() => {
     if (!started) return undefined;
-    const id = setTimeout(onOpened, reduceMotion ? 400 : FALLBACK_OPEN);
+    const id = setTimeout(close, reduceMotion ? 400 : FALLBACK_OPEN);
     return () => clearTimeout(id);
-  }, [started, reduceMotion, onOpened]);
+  }, [started, reduceMotion, close]);
 
   const handleTimeUpdate = (event) => {
     const film = event.currentTarget;
@@ -49,7 +68,7 @@ export default function Cover({ autoPlay = false, onStart, onOpened }) {
 
   const handleEnded = () => {
     setLeaning(true);
-    setTimeout(onOpened, HOLD_AFTER_END);
+    timers.current.push(setTimeout(close, HOLD_AFTER_END));
   };
 
   const handleOpen = () => {
@@ -59,12 +78,12 @@ export default function Cover({ autoPlay = false, onStart, onOpened }) {
 
   return (
     <motion.div
-      className="cover"
+      className={`cover ${closing ? 'is-closing' : ""}`}
       role="dialog"
       aria-modal="true"
       aria-label={`Wedding invitation of ${couple.groom} and ${couple.bride}`}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.45, ease: 'easeInOut' }}
+      transition={{ duration: reduceMotion ? 0.45 : 1.3, ease: [0.4, 0, 0.2, 1] }}
     >
       <div className="cover__stage">
         <video

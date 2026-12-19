@@ -5,9 +5,10 @@ import Divider from '../components/Divider.jsx';
 import { art } from '../assets/images/index.js';
 import { coupleNames } from '../data/weddingData.js';
 
-export default function Hero() {
+/* `waiting` is true while the cover is still up: the page then unfolds as the cover dissolves. */
+export default function Hero({ waiting = false }) {
   return (
-    <Section id="hero" className="hero" labelledBy="hero-title">
+    <Section id="hero" className="hero" labelledBy="hero-title" hold={waiting}>
       <Bells className="hero__bells" eager />
       <Art src={art.om} className="hero__om" eager />
 

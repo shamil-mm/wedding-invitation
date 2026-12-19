@@ -32,7 +32,7 @@ body {
   color: var(--ink);
   background:
     linear-gradient(rgba(214, 170, 110, 0.55), rgba(214, 170, 110, 0.55)),
-    var(--backdrop) url('../assets/images/paper.webp') center top / 640px 960px;
+    var(--backdrop) url('../assets/images/paper-tile.webp') center top / 1280px 1920px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -87,8 +87,12 @@ p {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  /* the painted paper repeats down the page; its darker top and bottom edges meet, so the joins read as soft washes */
-  background: var(--parchment) url('../assets/images/paper.webp') center top / 100% auto repeat-y;
+  /*
+   * The painted paper repeats down the page. paper-tile.webp is the paper with
+   * its mirror images (2 x 2), so every join meets its own reflection and no
+   * seam shows; only its left column is used here, hence the 200% width.
+   */
+  background: var(--parchment) url('../assets/images/paper-tile.webp') left top / 200% auto repeat-y;
 }
 
 /* Tablets and desktops: the invitation becomes a sheet resting on the backdrop. */

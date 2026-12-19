@@ -60,7 +60,7 @@ export default function App() {
 
       <main className="invite" inert={!isOpen}>
         <div className="invite__flow">
-          <Hero />
+          <Hero waiting={!isOpen} />
           <Invitation />
           <DivineUnion />
           <Couple />

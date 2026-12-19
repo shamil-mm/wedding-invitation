@@ -11,7 +11,7 @@
   overflow: hidden;
   background:
     linear-gradient(rgba(214, 170, 110, 0.55), rgba(214, 170, 110, 0.55)),
-    var(--backdrop) url('../assets/images/paper.webp') center top / 640px 960px;
+    var(--backdrop) url('../assets/images/paper-tile.webp') center top / 1280px 1920px;
 }
 
 .cover__stage {
@@ -112,6 +112,36 @@
   }
 }
 
+/*
+ * Leaving the cover. Once the hands have clasped, the scenery drifts away
+ * around them (arch and trident up, couple down, clouds thinning out), and the
+ * cover then dissolves into the first page, which unfolds underneath.
+ * `translate` is used so each piece keeps its own positioning transform.
+ */
+.cover__arch,
+.cover__trident,
+.cover__clouds,
+.cover__couple {
+  transition:
+    opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1),
+    translate 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cover.is-closing .cover__arch,
+.cover.is-closing .cover__trident {
+  opacity: 0;
+  translate: 0 calc(var(--u) * -46);
+}
+
+.cover.is-closing .cover__clouds {
+  opacity: 0;
+}
+
+.cover.is-closing .cover__couple {
+  opacity: 0;
+  translate: 0 calc(var(--u) * 46);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cover__button {
     animation: none;
@@ -197,6 +227,40 @@
   margin-top: -39%;
   /* lifts the frame's cream background to white so multiplying leaves the parchment untinted */
   filter: brightness(1.13) contrast(1.04);
+}
+
+/*
+ * The first page unfolds as the cover dissolves: the clasped hands are there
+ * at once (they carry over from the film), then the bells, the Om, the names
+ * and the lotus follow one after another.
+ */
+.hero.reveal.is-visible > * {
+  transition-duration: 1.2s;
+  transition-delay: 0.75s;
+}
+
+.hero.reveal.is-visible > .hero__hands {
+  transition-delay: 0s;
+}
+
+.hero.reveal.is-visible > .hero__bells {
+  transition-delay: 0.45s;
+}
+
+.hero.reveal.is-visible > .hero__om {
+  transition-delay: 0.6s;
+}
+
+.hero.reveal.is-visible > .hero__title {
+  transition-delay: 0.85s;
+}
+
+.hero.reveal.is-visible > .hero__title ~ .divider {
+  transition-delay: 1.15s;
+}
+
+.hero.reveal.is-visible > .hero__lotus {
+  transition-delay: 1.3s;
 }
 
 .hero__lotus {

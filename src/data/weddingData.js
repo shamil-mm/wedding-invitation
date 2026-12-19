@@ -130,8 +130,12 @@ export const photoAlbum = {
   buttonLabel: 'Open the album',
 };
 
-/* Put an audio file in /public (e.g. public/music.mp3) and set src to '/music.mp3'. */
+/*
+ * Background music: save the song as public/music.mp3 and it plays from the
+ * moment "Tap to open" is pressed (browsers do not allow sound before a tap).
+ * To use another file name, change it here. Set src to null for no music.
+ */
 export const music = {
-  src: null,
-  volume: 0.6,
+  src: `${import.meta.env.BASE_URL}music.mp3`,
+  volume: 0.5,
 };
