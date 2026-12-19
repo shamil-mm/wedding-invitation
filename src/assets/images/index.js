@@ -56,10 +56,22 @@ import eventThalikettu from './event-thalikettu.webp';
 import eventWedding from './event-wedding.webp';
 import eventReception from './event-reception.webp';
 
+// Falling rose petals: seven different petals, so no two neighbours look alike.
+// Add or remove files freely — the animation uses whatever is listed in `petals` below.
+import petal1 from './petals/petal-1.webp';
+import petal2 from './petals/petal-2.webp';
+import petal3 from './petals/petal-3.webp';
+import petal4 from './petals/petal-4.webp';
+import petal5 from './petals/petal-5.webp';
+import petal6 from './petals/petal-6.webp';
+import petal7 from './petals/petal-7.webp';
+
 // Small vector ornament (thin gold line work that must stay crisp at any size)
 import flourish from './flourish.svg';
 
 export const video = { hands: handsFilm, handsPoster };
+
+export const petals = [petal1, petal2, petal3, petal4, petal5, petal6, petal7];
 
 export const photos = { groom: photoGroom, bride: photoBride };
 

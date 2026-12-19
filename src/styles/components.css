@@ -316,6 +316,23 @@
   transform: scale(0.94);
 }
 
+/* ---------- Falling rose petals ---------- */
+
+/*
+ * One canvas over the whole screen: above the page and its buttons, below the
+ * cover (so the shower is uncovered as the cover dissolves). It never takes a
+ * tap — everything underneath stays usable.
+ */
+.petals {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* ---------- Scroll cue ---------- */
 
 /*

@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 
 import SoundToggle from './components/SoundToggle.jsx';
 import ScrollCue from './components/ScrollCue.jsx';
+import RosePetals from './components/RosePetals.jsx';
 import Cover from './sections/Cover.jsx';
 import Hero from './sections/Hero.jsx';
 import Invitation from './sections/Invitation.jsx';
@@ -56,6 +57,9 @@ export default function App() {
           <Cover key={cover.key} autoPlay={cover.autoPlay} onStart={sound.start} onOpened={handleOpened} />
         )}
       </AnimatePresence>
+
+      {/* Petals shower down as the first page is revealed, then keep falling lightly. */}
+      <RosePetals active={isOpen} />
 
       {isOpen && <SoundToggle isOn={sound.isOn} onToggle={sound.toggle} />}
       {isOpen && <ScrollCue targetId="invitation" />}
