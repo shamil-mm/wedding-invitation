@@ -5,11 +5,15 @@
  */
 export const petalConfig = {
   /* --- The three stages --- */
-  showerDuration: 5, // the opening shower lasts this long…
+  showerDuration: 4, // the opening shower lasts this long…
   transitionDuration: 2, // …then eases down over this long…
-  showerRate: 15, // petals born per second during the shower
-  gentleRate: 1.1, // …to this many per second, for as long as the page is open
-  openingPetals: 26, // petals already in the air at the first frame, so the shower does not start empty
+  // The two rates are equal on purpose: one even flow from start to finish, no opening burst.
+  showerRate: 2, // petals born per second at the start
+  gentleRate: 2, // petals born per second afterwards, for as long as the page is open
+  openingPetals: 8, // petals already in the air at the first frame, so the shower does not start empty
+
+  /* --- Kept free of petals --- */
+  keepClear: '.album__code', // CSS selector: petals are never drawn over these (the QR code)
 
   /* --- Safety limits --- */
   maxPetals: 200, // never more than this on screen
@@ -26,8 +30,9 @@ export const petalConfig = {
    * screen faster than far ones.
    */
   layers: {
-    background: { share: 0.42, size: [10, 16], speed: [60, 90], opacity: [0.5, 0.72], drift: 0.6, blur: 0 },
-    midground: { share: 0.43, size: [17, 27], speed: [95, 145], opacity: [0.86, 1], drift: 1, blur: 0 },
-    foreground: { share: 0.15, size: [32, 48], speed: [165, 235], opacity: [0.8, 0.95], drift: 1.7, blur: 0.7 },
+    background: { share: 0.5, size: [6, 10], speed: [60, 90], opacity: [0.5, 0.72], drift: 0.6, blur: 0 },
+    midground: { share: 0.5, size: [10, 14], speed: [95, 145], opacity: [0.86, 1], drift: 1, blur: 0 },
+    // share 0 = no large petals at all; raise it (e.g. 0.1) to bring a few back
+    foreground: { share: 0, size: [32, 48], speed: [165, 235], opacity: [0.8, 0.95], drift: 1.7, blur: 0.7 },
   },
 };

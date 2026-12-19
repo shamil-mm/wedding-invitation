@@ -249,6 +249,30 @@ export function createPetalFall(canvas, sources, config) {
         ctx.drawImage(sprite.canvas, -w / 2, -h / 2, w, h);
       }
     });
+
+    keepClear();
+  }
+
+  /*
+   * Wipe the petals off anything that must stay fully visible (the QR code, which
+   * cannot be scanned with a petal across it). They seem to pass behind it.
+   * Done on the canvas rather than with z-index, because the page is its own
+   * stacking layer in many browsers and nothing inside it can rise above the canvas.
+   */
+  function keepClear() {
+    if (!config.keepClear) return;
+    const targets = document.querySelectorAll(config.keepClear);
+    if (!targets.length) return;
+    const box = canvas.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const kx = canvas.width / box.width;
+    const ky = canvas.height / box.height;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    targets.forEach((target) => {
+      const r = target.getBoundingClientRect();
+      if (r.bottom <= box.top || r.top >= box.bottom || !r.width) return; // off screen
+      ctx.clearRect((r.left - box.left) * kx, (r.top - box.top) * ky, r.width * kx, r.height * ky);
+    });
   }
 
   function isEmpty() {
